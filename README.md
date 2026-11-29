@@ -27,3 +27,7 @@ python sys/server.py
 ```
 
 Then open `http://127.0.0.1:8000/`.
+
+## Deploy the API
+
+Create a Render Web Service from this repository with `python sys/server.py` as the start command. After Render provides the service URL, set that URL in the `pybot-api-origin` meta tag in `index.html`, then redeploy the Netlify site.

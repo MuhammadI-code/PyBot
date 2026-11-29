@@ -1,4 +1,5 @@
 import json
+import os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -9,8 +10,9 @@ from chatbot import Chatbot
 WEB_DIRECTORY = Path(__file__).resolve().parent.parent
 MAX_MESSAGE_LENGTH = 2000
 MAX_REQUEST_SIZE = 16_384
-HOST = "127.0.0.1"
-PORT = 8000
+HOST = "0.0.0.0"
+PORT = int(os.environ.get("PORT", "8000"))
+ALLOWED_ORIGINS = {"https://py-bot-code.netlify.app"}
 bot = Chatbot("PyBot")
 
 
@@ -20,7 +22,7 @@ class ChatRequestHandler(SimpleHTTPRequestHandler):
 
     def end_headers(self):
         origin = self.headers.get("Origin")
-        if self._is_loopback_origin(origin):
+        if origin in ALLOWED_ORIGINS or self._is_loopback_origin(origin):
             self.send_header("Access-Control-Allow-Origin", origin)
             self.send_header("Vary", "Origin")
         super().end_headers()

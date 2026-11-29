@@ -8,12 +8,16 @@ const connectionStatus = document.querySelector("#connection-status");
 const newChatButton = document.querySelector("#new-chat");
 const STORAGE_KEY = "pybot.chat.v1";
 const isLocalPage = ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
+const configuredApiOrigin = document
+  .querySelector('meta[name="pybot-api-origin"]')
+  .content.trim();
 const API_ORIGIN =
-  window.location.port === "8000"
+  configuredApiOrigin ||
+  (window.location.port === "8000"
     ? window.location.origin
     : isLocalPage
       ? "http://127.0.0.1:8000"
-      : null;
+      : null);
 let isSending = false;
 let botName = "PyBot";
 
